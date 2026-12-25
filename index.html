@@ -1,0 +1,20 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Лист · Подготовка постов</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body><header><div class="wrap bar"><div class="brand"><svg width="36" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 33C-2 4 26 10 35 2 36 25 25 39 9 34L28 12Z" fill="#235944"/><path d="M3 38L25 15" stroke="#235944" stroke-width="2.6"/></svg>Лист</div><span class="divider">Студия постов</span><span id="saved" role="status">Локальная сессия</span><button id="reset" class="plain">Очистить</button></div></header>
+<main class="wrap">
+<div class="intro"><h1>Новый пост<span>.</span></h1><button id="demo" class="example">Загрузить пример <span>↓</span></button></div>
+<div class="layout">
+<section><form id="brief"><div class="row"><small>01</small><h2>Материал</h2></div>
+<label for="topic">Тема</label><input id="topic" placeholder="О чём вы хотите рассказать?" autocomplete="off">
+<label for="points">Тезисы <span id="count">0 / 10</span></label><textarea id="points" rows="5" placeholder="Каждый факт с новой строки.&#10;Например, где и когда пройдёт встреча."></textarea>
+<div class="pair"><div><label for="channel">Площадка</label><select id="channel"><option>Telegram</option><option>VK</option></select></div><div><label for="tone">Тон</label><select id="tone"><option>Дружеский</option><option>Авторский</option><option>Деловой</option></select></div></div>
+<label for="mode">Режим сборки</label><select id="mode"><option value="ai">Локальная модель · Ollama</option><option value="local">Без ИИ · по правилам</option></select>
+<button class="primary" id="make">Собрать черновик <span>→</span></button>
+</form><div id="error" role="alert" hidden></div>
+<button class="plain" id="fail">Проверить сбой API</button></section>
+<section class="paper"><div class="row"><small>02</small><h2>Черновик</h2><span id="source">Ручная правка</span></div>
+<div class="sheet"><textarea id="draft" aria-label="Текст поста" placeholder="Здесь появится текст поста. Вы можете изменить любую строку."></textarea>
+<div class="stats"><span id="size">0 знаков</span><button class="plain" id="undo" disabled>Вернуть версию</button></div></div>
+<div id="check" aria-live="polite">Загрузите пример или заполните материал слева.</div>
+<div class="actions"><button id="copy">Копировать</button><button id="txt">↓ TXT</button><button id="md">↓ Markdown</button></div></section></div>
+<footer><span>Публикация вручную · Данные остаются на устройстве</span><details><summary>Как пользоваться</summary><p>Введите тему до 120 знаков и 1–10 тезисов до 300 знаков каждый. Для ИИ запустите Ollama с gemma3:1b. Без модели выберите «Без ИИ». Обе сборки требуют запущенный server.py. Текст можно править вручную. «Вернуть версию» меняет местами две последние сборки. «Очистить» удаляет данные этой студии из браузера.</p></details></footer>
+</main></body></html>
